@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+      
+       <div class="header">
+    <h1>User Information table</h1>
+    <div>
+        <button class="btn btn-primary" onclick="toggleAddForm()">+ Add User</button>
+        <button id="view-json-btn" class="btn btn-secondary">View JSON</button>
+    </div>
+</div>
+
+       
+        <div id="addForm" class="form-container">
+            <h2 class="form-title">Add New User</h2>
+            <div class="form-grid">
+              
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="addName" placeholder="Enter name">
+                </div>
+               
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="addEmail" placeholder="Enter email">
+                </div>
+              
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="addPhone" placeholder="Enter phone">
+                </div>
+              
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="addRole">
+                        <option>User</option>
+                        <option>Admin</option>
+                        <option>Manager</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="addStatus">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+            </div>
+     
+            <div class="form-actions">
+                <button class="btn btn-success" onclick="addUser()">Add User</button>
+                <button class="btn btn-secondary" onclick="toggleAddForm()">Cancel</button>
+            </div>
+        </div>
+
+    
+        <div id="editForm" class="form-container">
+            <h2 class="form-title">Edit User</h2>
+          
+            <input type="hidden" id="editId">
+            <div class="form-grid">
+             
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="editName" placeholder="Enter name">
+                </div>
+        
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="editEmail" placeholder="Enter email">
+                </div>
+         
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="editPhone" placeholder="Enter phone">
+                </div>
+              
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="editRole">
+                        <option>User</option>
+                        <option>Admin</option>
+                        <option>Manager</option>
+                    </select>
+                </div>
+          
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="editStatus">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+            </div>
+    
+            <div class="form-actions">
+                <button class="btn btn-success" onclick="updateUser()">Update User</button>
+                <button class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+            </div>
+        </div>
+
+     
+        <div id="bulkActions" class="bulk-actions">
+            <button class="btn btn-danger" onclick="bulkDelete()">
+                Delete Selected (<span id="selectedCount">0</span>)
+            </button>
+            <button class="btn btn-warning" onclick="toggleBulkUpdate()">Bulk Update</button>
+        </div>
+
+     
+        <div id="bulkUpdateForm" class="bulk-update-form">
+            <span style="font-weight: 600;">Update</span>
+    
+            <select id="bulkField" style="padding: 8px; border-radius: 6px; border: 1px solid #d1d5db;">
+                <option value="role">Role</option>
+                <option value="status">Status</option>
+            </select>
+            <span>to</span>
+            
+            <select id="bulkValue" style="padding: 8px; border-radius: 6px; border: 1px solid #d1d5db;">
+                <option value="">Select value...</option>
+            </select>
+            <button class="btn btn-warning" onclick="applyBulkUpdate()">Apply</button>
+            <button class="btn btn-secondary" onclick="toggleBulkUpdate()">Cancel</button>
+        </div>
+
+     
+        <table>
+            <thead>
+                <tr>
+                 
+                    <th>
+                        <input type="checkbox" class="checkbox" id="selectAll" onclick="toggleSelectAll()">
+                    </th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="userTable">
+          
+            </tbody>
+        </table>
+
+    
+        <div class="stats">
+            Total Users: <span id="totalUsers">0</span> | Selected: <span id="selectedUsers">0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
